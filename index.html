@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemstone Value Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 8L12 14L22 8L12 2Z" fill="url(#paint0_linear)" />
+                    <path d="M2 16L12 22L22 16V8L12 14L2 8V16Z" fill="url(#paint1_linear)" />
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="12" y1="2" x2="12" y2="14" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38bdf8" />
+                            <stop offset="1" stop-color="#818cf8" />
+                        </linearGradient>
+                        <linearGradient id="paint1_linear" x1="12" y1="8" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#1e1b4b" />
+                            <stop offset="1" stop-color="#312e81" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Lumina<span>Gems</span></h1>
+            </div>
+            <p class="subtitle">Enter the gemstone characteristics below to predict its market value with AI.</p>
+        </header>
+
+        <form class="predictor-form" id="gemstoneForm">
+            <div class="form-grid">
+                <!-- Carat -->
+                <div class="input-group">
+                    <label for="carat">Carat Weight</label>
+                    <input type="number" id="carat" name="carat" step="0.01" min="0.2" max="5.0" placeholder="e.g. 0.75" required>
+                </div>
+
+                <!-- Cut -->
+                <div class="input-group">
+                    <label for="cut">Cut Quality</label>
+                    <div class="select-wrapper">
+                        <select id="cut" name="cut" required>
+                            <option value="" disabled selected>Select Cut</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Good">Good</option>
+                            <option value="Very Good">Very Good</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Ideal">Ideal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Color -->
+                <div class="input-group">
+                    <label for="color">Color Grade</label>
+                    <div class="select-wrapper">
+                        <select id="color" name="color" required>
+                            <option value="" disabled selected>Select Color</option>
+                            <option value="D">D (Colorless)</option>
+                            <option value="E">E</option>
+                            <option value="F">F</option>
+                            <option value="G">G (Near Colorless)</option>
+                            <option value="H">H</option>
+                            <option value="I">I</option>
+                            <option value="J">J (Slight Color)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Clarity -->
+                <div class="input-group">
+                    <label for="clarity">Clarity Grade</label>
+                    <div class="select-wrapper">
+                        <select id="clarity" name="clarity" required>
+                            <option value="" disabled selected>Select Clarity</option>
+                            <option value="I1">I1</option>
+                            <option value="SI2">SI2</option>
+                            <option value="SI1">SI1</option>
+                            <option value="VS2">VS2</option>
+                            <option value="VS1">VS1</option>
+                            <option value="VVS2">VVS2</option>
+                            <option value="VVS1">VVS1</option>
+                            <option value="IF">IF (Internally Flawless)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Depth -->
+                <div class="input-group">
+                    <label for="depth">Depth (%)</label>
+                    <input type="number" id="depth" name="depth" step="0.1" placeholder="e.g. 61.5" required>
+                </div>
+
+                <!-- Table -->
+                <div class="input-group">
+                    <label for="table">Table (%)</label>
+                    <input type="number" id="table" name="table" step="0.1" placeholder="e.g. 55.0" required>
+                </div>
+
+                <!-- Dimensions -->
+                <div class="input-group dimensions">
+                    <label>Dimensions (mm) <span class="dim-hint">X, Y, Z</span></label>
+                    <div class="dim-inputs">
+                        <input type="number" id="x" name="x" step="0.01" placeholder="X" required>
+                        <input type="number" id="y" name="y" step="0.01" placeholder="Y" required>
+                        <input type="number" id="z" name="z" step="0.01" placeholder="Z" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button type="submit" class="predict-btn">
+                    <span>Predict Value</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="result-card hidden" id="resultCard">
+                <div class="result-content">
+                    <p class="result-label">Estimated Market Value</p>
+                    <h2 class="result-value" id="priceValue">--</h2>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('gemstoneForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.predict-btn');
+            const resultCard = document.getElementById('resultCard');
+            const priceValue = document.getElementById('priceValue');
+            
+            btn.classList.add('loading');
+            btn.querySelector('span').innerText = 'Analyzing...';
+            resultCard.classList.add('hidden');
+            resultCard.classList.remove('reveal');
+            
+            // Gather form data
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Fetch API logic
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                btn.classList.remove('loading');
+                btn.querySelector('span').innerText = 'Predict Value';
+                
+                if(result.success) {
+                    priceValue.innerText = "$" + result.price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                    resultCard.classList.remove('hidden');
+                    resultCard.classList.add('reveal');
+                } else {
+                    alert("Error predicting value: " + result.error);
+                }
+            })
+            .catch(error => {
+                btn.classList.remove('loading');
+                btn.querySelector('span').innerText = 'Predict Value';
+                alert("Network error: Please ensure the Flask server is running.");
+                console.error(error);
+            });
+        });
+    </script>
+</body>
+</html>
